@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技牛精益生产 - 联系方式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // 配置Tailwind自定义颜色
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A8A', // 深蓝色
+                        secondary: '#F97316', // 橙色
+                        accent: '#10B981', // 绿色
+                        dark: '#374151',
+                        medium: '#6B7280',
+                        light: '#F3F4F6',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .btn-primary {
+                @apply bg-primary text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary/50;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-secondary/90 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-secondary/50;
+            }
+            .btn-outline {
+                @apply border-2 border-primary text-primary font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-primary/10 focus:outline-none;
+            }
+            .section-padding {
+                @apply py-16 md:py-24;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter text-dark bg-light">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="科技牛logo.png" alt="科技牛logo" class="h-10 md:h-12 object-contain">
+                <img src="广鉴logo.jpg" alt="广鉴logo" class="h-10 md:h-12 object-contain">
+                <img src="SKOlogo.png" alt="SKOlogo" class="h-10 md:h-12 object-contain">
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index-improved.html" class="font-medium hover:text-primary transition-colors duration-300">首页</a>
+                <a href="workshop-improved.html" class="font-medium hover:text-primary transition-colors duration-300">精益生产实战工作坊</a>
+                <a href="study_tour-improved.html" class="font-medium hover:text-primary transition-colors duration-300">日本精益匠心研学</a>
+                <a href="gallery-improved.html" class="font-medium hover:text-primary transition-colors duration-300">照片展示</a>
+                <a href="contact-improved.html" class="text-primary font-medium hover:text-primary/80 transition-colors duration-300">联系方式</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-dark focus:outline-none" id="menu-toggle">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white absolute w-full shadow-lg" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">首页</a>
+                <a href="workshop-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">精益生产实战工作坊</a>
+                <a href="study_tour-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">日本精益匠心研学</a>
+                <a href="gallery-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">照片展示</a>
+                <a href="contact-improved.html" class="text-primary font-medium py-3 hover:text-primary/80 transition-colors duration-300">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题区 -->
+    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-10"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 leading-tight text-shadow">联系我们</h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] mb-8 max-w-2xl mx-auto text-white/90">如果您对我们的精益生产培训或研学项目有任何疑问，欢迎随时联系我们。我们的专业团队将为您提供详细的咨询和支持。</p>
+                <div class="flex flex-wrap justify-center gap-4 text-white/90">
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                        <i class="fa fa-phone mr-2"></i> 陈老师：13788944330
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                        <i class="fa fa-envelope mr-2"></i> 邮箱：3130702618@qq.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系表单和信息区 -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- 联系表单 -->
+                <div class="bg-light p-8 rounded-xl shadow-md card-hover">
+                    <h2 class="text-2xl font-bold mb-6 text-primary">立即咨询</h2>
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-dark mb-2">姓名 *</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" required>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-dark mb-2">电话 *</label>
+                                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-dark mb-2">邮箱 *</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" required>
+                        </div>
+                        <div>
+                            <label for="company" class="block text-sm font-medium text-dark mb-2">公司名称 *</label>
+                            <input type="text" id="company" name="company" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" required>
+                        </div>
+                        <div>
+                            <label for="position" class="block text-sm font-medium text-dark mb-2">职位</label>
+                            <input type="text" id="position" name="position" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300">
+                        </div>
+                        <div>
+                            <label for="interest" class="block text-sm font-medium text-dark mb-2">感兴趣的课程 *</label>
+                            <select id="interest" name="interest" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" required>
+                                <option value="">请选择</option>
+                                <option value="workshop">精益生产实战工作坊</option>
+                                <option value="study_tour">日本精益匠心研学</option>
+                                <option value="both">两者都感兴趣</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-dark mb-2">留言</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300"></textarea>
+                        </div>
+                        <div class="flex items-start">
+                            <input type="checkbox" id="agreement" name="agreement" class="mt-1 mr-3" required>
+                            <label for="agreement" class="text-sm text-medium">我同意按照<a href="#" class="text-primary hover:underline">隐私政策</a>处理我的个人信息。</label>
+                        </div>
+                        <button type="submit" class="btn-primary w-full flex items-center justify-center">
+                            提交咨询 <i class="fa fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 联系信息 -->
+                <div class="space-y-8">
+                    <div class="bg-light p-8 rounded-xl shadow-md card-hover">
+                        <h2 class="text-2xl font-bold mb-6 text-primary">联系方式</h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 mt-1 mr-4">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-dark mb-1">电话咨询</h3>
+                                    <p class="text-medium">陈老师：13788944330</p>
+                                    <p class="text-sm text-gray-500">工作时间：周一至周五 9:00-18:00</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 mt-1 mr-4">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-dark mb-1">邮箱咨询</h3>
+                                    <p class="text-medium">3130702618@qq.com</p>
+                                    <p class="text-sm text-gray-500">我们将在1-2个工作日内回复您</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 mt-1 mr-4">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-dark mb-1">办公地址</h3>
+                                    <p class="text-medium">上海市浦东新区建韵路500号天纳商汇4号楼1810B</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-light p-8 rounded-xl shadow-md card-hover">
+                        <h2 class="text-2xl font-bold mb-6 text-primary">常见问题</h2>
+                        <div class="space-y-4">
+                            <div class="border-b border-gray-200 pb-4">
+                                <button class="faq-toggle flex justify-between items-center w-full text-left font-medium" aria-expanded="false">
+                                    <span>精益生产实战工作坊的培训时间是多久？</span>
+                                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                                </button>
+                                <div class="faq-content hidden mt-3 text-medium">
+                                    我们的精益生产实战工作坊通常为期5天，包括理论讲解、案例分析、实战演练和企业参观等环节。具体时间安排会根据不同的课程版本有所调整，详情请咨询我们的客服人员。
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-200 pb-4">
+                                <button class="faq-toggle flex justify-between items-center w-full text-left font-medium" aria-expanded="false">
+                                    <span>日本精益匠心研学的费用包含哪些内容？</span>
+                                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                                </button>
+                                <div class="faq-content hidden mt-3 text-medium">
+                                    日本精益匠心研学的费用包含往返机票、酒店住宿、餐饮、交通、景点门票、企业参观费用、翻译费用和培训费用等。具体包含内容会在行程安排中详细列出，不含个人消费和额外的自费项目。
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-200 pb-4">
+                                <button class="faq-toggle flex justify-between items-center w-full text-left font-medium" aria-expanded="false">
+                                    <span>如何定制企业内部培训？</span>
+                                    <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                                </button>
+                                <div class="faq-content hidden mt-3 text-medium">
+                                    我们提供定制化的企业内部培训服务，根据企业的具体需求和实际情况，量身定制培训内容和方案。您可以通过电话或邮箱联系我们，我们的专业团队将为您提供详细的咨询和定制服务。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 地图区域 -->
+    <section class="py-10 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto rounded-xl overflow-hidden shadow-md h-[400px] bg-white relative">
+                <!-- 这里是地图占位，实际项目中可以嵌入Google Maps或百度地图 -->
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')] bg-cover bg-center opacity-50"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg max-w-md text-center">
+                        <h3 class="text-xl font-bold text-primary mb-3">办公地址</h3>
+                        <p class="text-medium mb-4">上海市浦东新区建韵路500号天纳商汇4号楼1810B</p>
+                        <a href="https://maps.google.com" target="_blank" class="inline-flex items-center text-primary hover:underline">
+                            在地图中查看 <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行动召唤 -->
+    <section class="py-16 bg-primary relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-10"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-white">准备好开始您的精益生产之旅了吗？</h2>
+            <p class="text-lg text-white/90 mb-8 max-w-2xl mx-auto">加入我们的精益生产实战工作坊或日本精益匠心研学，提升您企业的核心竞争力。</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="index-improved.html#courses" class="bg-white text-primary font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-light hover:shadow-lg inline-flex items-center justify-center">
+                    了解课程 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#contact-form" class="bg-transparent border-2 border-white text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-white/10 inline-flex items-center justify-center">
+                    立即咨询 <i class="fa fa-comments ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">关于我们</h3>
+                    <p class="text-gray-400 mb-6">科技牛精益生产由科技牛、广鉴学院、SKO株式会社联合打造，致力于为企业提供专业的精益生产解决方案。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">首页</a></li>
+                        <li><a href="workshop-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">精益生产实战工作坊</a></li>
+                        <li><a href="study_tour-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">日本精益匠心研学</a></li>
+                        <li><a href="gallery-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">照片展示</a></li>
+                        <li><a href="contact-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">联系方式</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">联系我们</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mr-3 mt-1"></i>
+                            <span>陈老师：13788944330</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope mr-3 mt-1"></i>
+                            <span>邮箱：<a href="mailto:pchen@keii6.cn" class="text-primary hover:underline">pchen@keii6.cn</a></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-globe mr-3 mt-1"></i>
+                            <span>官网：<a href="http://www.keji6.cn" target="_blank" class="text-primary hover:underline">www.keji6.cn</a></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o mr-3 mt-1"></i>
+                            <span>工作时间：周一至周五 9:00-18:00</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">订阅资讯</h3>
+                    <p class="text-gray-400 mb-4">订阅我们的资讯，获取最新的精益生产知识和课程信息。</p>
+                    <form class="space-y-3">
+                        <div>
+                            <input type="email" placeholder="您的邮箱地址" class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300">
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300">
+                            订阅
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 科技牛精益生产. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 成功提交模态框 -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden backdrop-blur-sm">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-100 shadow-xl">
+            <div class="text-center">
+                <div class="bg-accent/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa fa-check text-accent text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">提交成功！</h3>
+                <p class="text-medium mb-6">感谢您的咨询，我们的专业团队将尽快与您联系。</p>
+                <button id="close-modal" class="btn-primary w-full flex items-center justify-center">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-3', 'shadow-md');
+            } else {
+                navbar.classList.add('py-3', 'shadow-md');
+                navbar.classList.remove('py-2', 'shadow-lg');
+            }
+        });
+
+        // FAQ 切换
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
+                this.setAttribute('aria-expanded', !isExpanded);
+                content.classList.toggle('hidden', isExpanded);
+                icon.classList.toggle('rotate-180', !isExpanded);
+            });
+        });
+
+        // 表单提交处理
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 模拟表单提交
+            setTimeout(() => {
+                document.getElementById('success-modal').classList.remove('hidden');
+                this.reset();
+            }, 1000);
+        });
+
+        // 关闭模态框
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('success-modal').classList.add('hidden');
+        });
+
+        // 点击模态框外部关闭
+        document.getElementById('success-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

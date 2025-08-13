@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技牛精益生产 - 首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        // 配置Tailwind自定义颜色
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F3460', // 深蓝色 - 更专业高端
+                        secondary: '#E94560', // 红色 - 更有活力
+                        accent: '#16C79A', // 绿色
+                        dark: '#1A1A2E',
+                        medium: '#6B7280',
+                        light: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'elevation-1': '0 2px 5px rgba(0, 0, 0, 0.05)',
+                        'elevation-2': '0 4px 10px rgba(0, 0, 0, 0.08)',
+                        'elevation-3': '0 8px 30px rgba(0, 0, 0, 0.12)',
+                        'elevation-4': '0 15px 35px rgba(0, 0, 0, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+            }
+            .card-hover {
+                @apply transition-all duration-500 hover:shadow-elevation-3 hover:-translate-y-2;
+            }
+            .btn-primary {
+                @apply bg-primary text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transform hover:-translate-y-0.5;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 hover:bg-secondary/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-secondary/50 transform hover:-translate-y-0.5;
+            }
+            .btn-outline {
+                @apply border-2 border-white text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 hover:bg-white/10 focus:outline-none transform hover:-translate-y-0.5;
+            }
+            .section-padding {
+                @apply py-16 md:py-24;
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.8s ease-in forwards;
+            }
+            .animate-fade-in-delay-1 {
+                animation: fadeIn 0.8s ease-in 0.2s forwards;
+                opacity: 0;
+            }
+            .animate-fade-in-delay-2 {
+                animation: fadeIn 0.8s ease-in 0.4s forwards;
+                opacity: 0;
+            }
+            .animate-slide-up {
+                animation: slideUp 0.8s ease-out forwards;
+            }
+            .animate-slide-up-delay-1 {
+                animation: slideUp 0.8s ease-out 0.2s forwards;
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            .animate-slide-up-delay-2 {
+                animation: slideUp 0.8s ease-out 0.4s forwards;
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            .animate-slide-up-delay-3 {
+                animation: slideUp 0.8s ease-out 0.6s forwards;
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .gradient-overlay {
+                background: linear-gradient(to right, rgba(15, 52, 96, 0.95), rgba(15, 52, 96, 0.8));
+            }
+            .backdrop-blur {
+                backdrop-filter: blur(8px);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter text-dark bg-light overflow-x-hidden">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-elevation-1 sticky top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="科技牛logo.png" alt="科技牛logo" class="h-10 md:h-12 object-contain transition-transform duration-300 hover:scale-105">
+                <img src="广鉴logo.jpg" alt="广鉴logo" class="h-10 md:h-12 object-contain transition-transform duration-300 hover:scale-105">
+                <img src="SKOlogo.png" alt="SKOlogo" class="h-10 md:h-12 object-contain transition-transform duration-300 hover:scale-105">
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index-improved.html" class="text-primary font-medium hover:text-primary/80 transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">首页</a>
+                <a href="workshop-improved.html" class="font-medium hover:text-primary transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">精益生产实战工作坊</a>
+                <a href="study_tour-improved.html" class="font-medium hover:text-primary transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">日本精益匠心研学</a>
+                <a href="gallery-improved.html" class="font-medium hover:text-primary transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">照片展示</a>
+                <a href="contact-improved.html" class="font-medium hover:text-primary transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full">联系方式</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-dark focus:outline-none" id="menu-toggle">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white absolute w-full shadow-elevation-2" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index-improved.html" class="text-primary font-medium py-3 border-b border-gray-100">首页</a>
+                <a href="workshop-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">精益生产实战工作坊</a>
+                <a href="study_tour-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">日本精益匠心研学</a>
+                <a href="gallery-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">照片展示</a>
+                <a href="contact-improved.html" class="font-medium py-3 hover:text-primary transition-colors duration-300">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="relative py-20 md:py-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="背景图" class="w-full h-full object-cover">
+            <div class="absolute inset-0 gradient-overlay"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-[clamp(2.5rem,6vw,4rem)] font-bold mb-6 leading-tight text-white text-shadow-lg animate-fade-in">科技牛精益生产</h1>
+                <p class="text-[clamp(1.1rem,2.5vw,1.5rem)] mb-10 max-w-3xl mx-auto text-white/90 animate-fade-in-delay-1">由科技牛、广鉴学院、SKO株式会社联合打造的精益生产解决方案，助力企业降本增效、破局重生。</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 animate-fade-in-delay-2">
+                    <a href="workshop-improved.html" class="btn-secondary flex items-center justify-center">
+                        精益生产实战工作坊 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="study_tour-improved.html" class="btn-outline flex items-center justify-center">
+                        日本精益匠心研学 <i class="fa fa-globe ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-light to-transparent"></div>
+    </section>
+
+    <!-- 数据亮点 -->
+    <section class="py-10 bg-white relative -mt-10 z-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-6 rounded-xl bg-light card-hover shadow-elevation-1 animate-slide-up-delay-1">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-1">100+</div>
+                    <div class="text-medium">合作企业</div>
+                </div>
+                <div class="p-6 rounded-xl bg-light card-hover shadow-elevation-1 animate-slide-up-delay-2">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-2">5000+</div>
+                    <div class="text-medium">培训学员</div>
+                </div>
+                <div class="p-6 rounded-xl bg-light card-hover shadow-elevation-1 animate-slide-up-delay-2">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-3">98%</div>
+                    <div class="text-medium">满意度</div>
+                </div>
+                <div class="p-6 rounded-xl bg-light card-hover shadow-elevation-1 animate-slide-up-delay-3">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-4">30+</div>
+                    <div class="text-medium">专业讲师</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 简介区 -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">关于我们</h2>
+                <p class="text-medium max-w-3xl mx-auto text-lg">科技生产研学 + 互联网平台联合广鉴学院、SKO株式会社，汇聚前沿理念与本土经验，推出精益生产实战工作坊和日本精益匠心研学之旅。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-light p-8 rounded-xl shadow-elevation-1 card-hover border-t-4 border-primary transform transition-all duration-500 hover:shadow-elevation-3">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-lightbulb-o text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-4 text-primary">科技牛</h3>
+                    <p class="text-medium text-center">专注于为企业提供数字化转型和精益生产解决方案，连接前沿技术与实践应用。</p>
+                </div>
+                <div class="bg-light p-8 rounded-xl shadow-elevation-1 card-hover border-t-4 border-secondary transform transition-all duration-500 hover:shadow-elevation-3">
+                    <div class="bg-secondary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-graduation-cap text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-4 text-primary">广鉴学院</h3>
+                    <p class="text-medium text-center">致力于企业管理培训与咨询，提供高质量的教育资源和专业的管理解决方案。</p>
+                </div>
+                <div class="bg-light p-8 rounded-xl shadow-elevation-1 card-hover border-t-4 border-accent transform transition-all duration-500 hover:shadow-elevation-3">
+                    <div class="bg-accent/10 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-industry text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-4 text-primary">SKO株式会社</h3>
+                    <p class="text-medium text-center">源自日本的精益管理专家，拥有丰富的制造业管理经验和专业的咨询团队。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心优势 -->
+    <section class="section-padding bg-gradient-to-br from-primary/5 to-primary/10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">核心优势</h2>
+                <p class="text-medium max-w-3xl mx-auto text-lg">我们的精益生产解决方案具有以下独特优势</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="text-secondary text-3xl mb-4"><i class="fa fa-users"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">资深专家团队</h3>
+                    <p class="text-medium">由日本精益大师和国内实战专家组成的教学团队，平均拥有20年以上的行业经验。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="text-secondary text-3xl mb-4"><i class="fa fa-cogs"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">实战导向</h3>
+                    <p class="text-medium">聚焦企业实际问题，提供可落地的解决方案和工具，确保培训效果转化为实际效益。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="text-secondary text-3xl mb-4"><i class="fa fa-line-chart"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">数据驱动</h3>
+                    <p class="text-medium">通过数据分析和评估，持续优化培训内容和方法，确保培训效果最大化。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="text-secondary text-3xl mb-4"><i class="fa fa-globe"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">国际视野</h3>
+                    <p class="text-medium">结合日本精益生产理念和中国企业实际情况，提供本土化的解决方案。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="text-secondary text-3xl mb-4"><i class="fa fa-comments"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">小班教学</h3>
+                    <p class="text-medium">限制班级人数，确保每位学员都能得到充分的关注和指导，提高互动和参与度。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="text-secondary text-3xl mb-4"><i class="fa fa-life-ring"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">持续支持</h3>
+                    <p class="text-medium">培训结束后提供持续的在线支持和辅导，帮助企业解决实施过程中遇到的问题。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要课程区 -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">核心课程与服务</h2>
+                <p class="text-medium max-w-3xl mx-auto text-lg">我们提供实战强劲、针对性高的精益生产培训课程和研学项目，帮助企业提升核心竞争力。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover group">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="./精益生产实战工作坊.jpg" alt="精益生产实战工作坊" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-6 w-full">
+                                <span class="inline-block bg-secondary text-white text-sm font-medium py-1 px-3 rounded-full mb-3">热门课程</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">精益生产实战工作坊</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-medium mb-6">聚焦实战，快速掌握精益生产核心方法与技能，资深专家护航，工具落地，小班教学保障效果。</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                            <span class="text-medium">8期集中培训，理论+实践结合</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                <span class="text-medium">参观标杆企业，学习最佳实践</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                <span class="text-medium">实战项目演练，现场辅导</span>
+                            </li>
+                        </ul>
+                        <div class="bg-white rounded-lg shadow-elevation-1 p-6 mb-8 border border-gray-100">
+                            <h4 class="font-bold text-lg mb-4 text-primary text-center">扫码报名</h4>
+                            <div class="flex justify-center mb-4">
+                                <img src="工作坊.png" alt="精益生产实战工作坊报名二维码" class="w-40 h-40 object-contain border-2 border-gray-100 p-2 rounded-lg shadow-elevation-1">
+                            </div>
+                            <p class="text-medium text-center text-sm">扫描上方二维码，立即报名精益生产实战工作坊</p>
+                        </div>
+                        <a href="workshop-improved.html" class="btn-primary inline-flex items-center w-full md:w-auto justify-center">
+                            了解详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover group">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1535224206242-487f7090b5bb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="日本精益匠心研学" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-6 w-full">
+                                <span class="inline-block bg-primary text-white text-sm font-medium py-1 px-3 rounded-full mb-3">国际研学</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">日本精益匠心研学</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-medium mb-6">参观日本标杆企业，SKO精益老师全程陪同解读，大巴课堂与晚餐课堂相结合，促成深度意识改革。</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                <span class="text-medium">6天日本深度研学，参观5家标杆企业</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                <span class="text-medium">日本精益专家全程陪同解读</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                <span class="text-medium">大巴课堂与晚餐课堂相结合</span>
+                            </li>
+                        </ul>
+                        <div class="bg-white rounded-lg shadow-elevation-1 p-6 mb-8 border border-gray-100">
+                            <h4 class="font-bold text-lg mb-4 text-primary text-center">扫码报名</h4>
+                            <div class="flex justify-center mb-4">
+                                <img src="研学.png" alt="日本精益匠心研学报名二维码" class="w-40 h-40 object-contain border-2 border-gray-100 p-2 rounded-lg shadow-elevation-1">
+                            </div>
+                            <p class="text-medium text-center text-sm">扫描上方二维码，立即报名日本精益匠心研学</p>
+                        </div>
+                        <a href="study_tour-improved.html" class="btn-primary inline-flex items-center w-full md:w-auto justify-center">
+                            了解详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户见证区 -->
+    <section class="section-padding bg-light relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">客户见证</h2>
+                <p class="text-medium max-w-3xl mx-auto text-lg">听听我们的客户怎么说，他们的成功故事是我们最好的证明。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-elevation-1 card-hover relative animate-fade-in-delay-1" style="animation-delay: 0.1s;">
+                    <div class="text-accent text-5xl absolute top-4 left-4 opacity-10">
+                        <i class="fa fa-quote-left"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex text-accent mb-4">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <p class="text-medium mb-6 italic">参加了科技牛的精益生产实战工作坊后，我们的生产效率提升了30%，成本降低了20%。老师们的专业知识和实战经验给了我们很大的启发。</p>
+                        <div class="flex items-center">
+                            <img src="./陈鸿宇.jpg" alt="陈鸿宇" class="w-12 h-12 rounded-full object-cover mr-4 border-2 border-primary/20">
+                            <div>
+                                <h4 class="font-bold text-primary">陈鸿宇</h4>
+                                <p class="text-sm text-medium">某制造企业生产总监</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-elevation-1 card-hover relative animate-fade-in-delay-1" style="animation-delay: 0.3s;">
+                    <div class="text-accent text-5xl absolute top-4 left-4 opacity-10">
+                        <i class="fa fa-quote-left"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex text-accent mb-4">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <p class="text-medium mb-6 italic">日本精益匠心研学之旅让我们近距离接触了世界一流企业的管理模式，深刻理解了精益生产的本质。这对我们企业的转型升级非常有帮助。</p>
+                        <div class="flex items-center">
+                            <img src="./王玮杰.jpg" alt="王玮杰" class="w-12 h-12 rounded-full object-cover mr-4 border-2 border-primary/20">
+                            <div>
+                                <h4 class="font-bold text-primary">王玮杰</h4>
+                                <p class="text-sm text-medium">某汽车零部件企业总经理</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-elevation-1 card-hover relative animate-fade-in-delay-1" style="animation-delay: 0.5s;">
+                    <div class="text-accent text-5xl absolute top-4 left-4 opacity-10">
+                        <i class="fa fa-quote-left"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex text-accent mb-4">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                        </div>
+                        <p class="text-medium mb-6 italic">科技牛的精益生产解决方案非常实用，顾问团队不仅有丰富的理论知识，更有实战经验。他们为我们量身定制的方案帮助我们解决了长期存在的生产管理问题。</p>
+                        <div class="flex items-center">
+                            <img src="./魏建宏.jpg" alt="魏建宏" class="w-12 h-12 rounded-full object-cover mr-4 border-2 border-primary/20">
+                            <div>
+                                <h4 class="font-bold text-primary">魏建宏</h4>
+                                <p class="text-sm text-medium">某电子企业运营总监</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 装饰元素 -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full"></div>
+        <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-secondary/5 rounded-full"></div>
+    </section>
+
+    <!-- 数据可视化 -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">精益生产价值</h2>
+                <p class="text-medium max-w-3xl mx-auto text-lg">通过精益生产，企业可以获得显著的经济效益和竞争优势。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-light p-6 rounded-xl shadow-elevation-1 h-80 animate-slide-up-delay-1">
+                    <h3 class="text-xl font-bold mb-4 text-center text-primary">实施精益生产前后对比</h3>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <div class="bg-light p-6 rounded-xl shadow-elevation-1 h-80 animate-slide-up-delay-2">
+                    <h3 class="text-xl font-bold mb-4 text-center text-primary">精益生产带来的效益</h3>
+                    <canvas id="benefitsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片展示预览 -->
+    <section class="section-padding bg-light relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">活动照片</h2>
+                <p class="text-medium max-w-3xl mx-auto text-lg">回顾我们的精益生产培训和研学活动精彩瞬间。</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto mb-8">
+                        <a href="gallery-improved.html" class="block overflow-hidden rounded-lg shadow-elevation-1 group relative h-48 card-hover" data-img-index="0">
+                            <img src="./学习1.jpg" alt="活动照片1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa fa-search-plus text-white text-3xl"></i>
+                            </div>
+                        </a>
+                        <a href="gallery-improved.html" class="block overflow-hidden rounded-lg shadow-elevation-1 group relative h-48 card-hover" data-img-index="1">
+                            <img src="./学习2.jpg" alt="活动照片2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa fa-search-plus text-white text-3xl"></i>
+                            </div>
+                        </a>
+                        <a href="gallery-improved.html" class="block overflow-hidden rounded-lg shadow-elevation-1 group relative h-48 card-hover" data-img-index="2">
+                            <img src="./学习3.jpg" alt="活动照片3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa fa-search-plus text-white text-3xl"></i>
+                            </div>
+                        </a>
+                        <a href="gallery-improved.html" class="block overflow-hidden rounded-lg shadow-elevation-1 group relative h-48 card-hover" data-img-index="3">
+                            <img src="./学习4.jpg" alt="活动照片4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa fa-search-plus text-white text-3xl"></i>
+                            </div>
+                        </a>
+                    </div>
+            <div class="text-center">
+                <a href="gallery-improved.html" class="inline-flex items-center justify-center border-2 border-primary text-primary font-medium py-3 px-8 rounded-lg transition-all duration-300 hover:bg-primary hover:text-white focus:outline-none transform hover:-translate-y-0.5">
+                    查看更多照片 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+        <!-- 装饰元素 -->
+        <div class="absolute top-1/3 -right-32 w-64 h-64 bg-accent/5 rounded-full"></div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto mb-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white flex items-center">
+                        <span class="bg-primary p-2 rounded-lg mr-2"><i class="fa fa-cogs"></i></span> 科技牛精益
+                    </h3>
+                    <p class="text-gray-400 mb-6">专注于为企业提供精益生产解决方案，助力企业降本增效、破局重生。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300"><i class="fa fa-weixin text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300"><i class="fa fa-weibo text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300"><i class="fa fa-linkedin text-2xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">关于我们</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">公司简介</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">团队介绍</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">合作伙伴</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">新闻动态</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">招贤纳士</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index-improved.html" class="text-gray-400 hover:text-white transition-colors duration-300">首页</a></li>
+                        <li><a href="workshop-improved.html" class="text-gray-400 hover:text-white transition-colors duration-300">精益生产实战工作坊</a></li>
+                        <li><a href="study_tour-improved.html" class="text-gray-400 hover:text-white transition-colors duration-300">日本精益匠心研学</a></li>
+                        <li><a href="gallery-improved.html" class="text-gray-400 hover:text-white transition-colors duration-300">照片展示</a></li>
+                        <li><a href="contact-improved.html" class="text-gray-400 hover:text-white transition-colors duration-300">联系方式</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">联系我们</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-white"></i>
+                            <span>上海市浦东新区建韵路500号天纳商汇4号楼1810B</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-white"></i>
+                            <span>13788944330</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-white"></i>
+                            <span>pchen@keii6.cn</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-bold mb-3 text-white">订阅资讯</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="您的邮箱地址" class="px-4 py-3 rounded-l-lg w-full focus:outline-none text-dark">
+                            <button class="bg-primary hover:bg-primary/90 text-white px-4 py-3 rounded-r-lg transition-colors duration-300">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 max-w-6xl mx-auto text-center text-gray-500 text-sm">
+                <p>&copy; 2023 科技牛精益生产. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-3', 'shadow-md');
+            } else {
+                navbar.classList.add('py-3', 'shadow-md');
+                navbar.classList.remove('py-2', 'shadow-lg');
+            }
+        });
+
+        // 图表初始化
+        window.addEventListener('load', function() {
+            // 实施精益生产前后对比图表
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            const comparisonChart = new Chart(comparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['生产效率', '质量', '交付周期', '库存', '成本'],
+                    datasets: [{
+                        label: '实施前',
+                        data: [45, 60, 75, 80, 65],
+                        backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                        borderColor: 'rgba(239, 68, 68, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: '实施后',
+                        data: [80, 90, 45, 30, 40],
+                        backgroundColor: 'rgba(16, 185, 129, 0.7)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+
+            // 精益生产带来的效益图表
+            const benefitsCtx = document.getElementById('benefitsChart').getContext('2d');
+            const benefitsChart = new Chart(benefitsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['第1月', '第3月', '第6月', '第9月', '第12月'],
+                    datasets: [{
+                        label: '效益增长',
+                        data: [5, 15, 25, 40, 60],
+                        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                        borderColor: 'rgba(30, 58, 138, 1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // 改进图表
+            const improvementCtx = document.getElementById('improvementChart').getContext('2d');
+            const improvementChart = new Chart(improvementCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['生产效率', '质量', '交付周期', '库存', '成本'],
+                    datasets: [{
+                        label: '改进百分比',
+                        data: [35, 40, 30, 25, 20],
+                        backgroundColor: [
+                            'rgba(30, 58, 138, 0.7)',
+                            'rgba(30, 58, 138, 0.7)',
+                            'rgba(30, 58, 138, 0.7)',
+                            'rgba(30, 58, 138, 0.7)',
+                            'rgba(30, 58, 138, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(30, 58, 138, 1)',
+                            'rgba(30, 58, 138, 1)',
+                            'rgba(30, 58, 138, 1)',
+                            'rgba(30, 58, 138, 1)',
+                            'rgba(30, 58, 138, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // 满意度图表
+            const satisfactionCtx = document.getElementById('satisfactionChart').getContext('2d');
+            const satisfactionChart = new Chart(satisfactionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['非常满意', '满意', '一般', '不满意'],
+                    datasets: [{
+                        data: [65, 30, 5, 0],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(30, 58, 138, 0.7)',
+                            'rgba(249, 115, 22, 0.7)',
+                            'rgba(239, 68, 68, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(30, 58, 138, 1)',
+                            'rgba(249, 115, 22, 1)',
+                            'rgba(239, 68, 68, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

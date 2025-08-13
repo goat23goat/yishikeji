@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技牛精益生产 - 照片展示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // 配置Tailwind自定义颜色
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A8A', // 深蓝色
+                        secondary: '#F97316', // 橙色
+                        accent: '#10B981', // 绿色
+                        dark: '#374151',
+                        medium: '#6B7280',
+                        light: '#F3F4F6',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .btn-primary {
+                @apply bg-primary text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary/50;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-secondary/90 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-secondary/50;
+            }
+            .btn-outline {
+                @apply border-2 border-primary text-primary font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:bg-primary/10 focus:outline-none;
+            }
+            .section-padding {
+                @apply py-16 md:py-24;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter text-dark bg-light">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="./科技牛logo.png" alt="科技牛logo" class="h-10 md:h-12 object-contain">
+                <img src="./广鉴logo.jpg" alt="广鉴logo" class="h-10 md:h-12 object-contain">
+                <img src="./SKOlogo.png" alt="SKOlogo" class="h-10 md:h-12 object-contain">
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index-improved.html" class="font-medium hover:text-primary transition-colors duration-300">首页</a>
+                <a href="workshop-improved.html" class="font-medium hover:text-primary transition-colors duration-300">精益生产实战工作坊</a>
+                <a href="study_tour-improved.html" class="font-medium hover:text-primary transition-colors duration-300">日本精益匠心研学</a>
+                <a href="gallery-improved.html" class="text-primary font-medium hover:text-primary/80 transition-colors duration-300">照片展示</a>
+                <a href="contact-improved.html" class="font-medium hover:text-primary transition-colors duration-300">联系方式</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-dark focus:outline-none" id="menu-toggle">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white absolute w-full shadow-lg" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">首页</a>
+                <a href="workshop-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">精益生产实战工作坊</a>
+                <a href="study_tour-improved.html" class="font-medium py-3 border-b border-gray-100 hover:text-primary transition-colors duration-300">日本精益匠心研学</a>
+                <a href="gallery-improved.html" class="text-primary font-medium py-3 border-b border-gray-100 hover:text-primary/80 transition-colors duration-300">照片展示</a>
+                <a href="contact-improved.html" class="font-medium py-3 hover:text-primary transition-colors duration-300">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题区 -->
+    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1508138221679-760a23a2285b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-10"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 leading-tight text-shadow">照片展示</h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] mb-8 max-w-2xl mx-auto text-white/90">探索我们的精益生产培训和日本研学活动的精彩瞬间，见证精益理念如何改变企业。</p>
+                <div class="flex flex-wrap justify-center gap-4 text-white/90">
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                        <i class="fa fa-camera mr-2"></i> 真实记录
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                        <i class="fa fa-calendar mr-2"></i> 最新活动
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+                        <i class="fa fa-users mr-2"></i> 学员风采
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片分类 -->
+    <section class="py-12 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
+                <button class="category-btn bg-primary text-white font-medium py-2 px-6 rounded-full transition-all duration-300 hover:bg-primary/90" data-category="all">全部照片</button>
+                <button class="category-btn bg-light text-primary font-medium py-2 px-6 rounded-full transition-all duration-300 hover:bg-primary/10" data-category="workshop">精益工作坊</button>
+                <button class="category-btn bg-light text-primary font-medium py-2 px-6 rounded-full transition-all duration-300 hover:bg-primary/10" data-category="japan">日本研学</button>
+                <button class="category-btn bg-light text-primary font-medium py-2 px-6 rounded-full transition-all duration-300 hover:bg-primary/10" data-category="company">企业参观</button>
+                <button class="category-btn bg-light text-primary font-medium py-2 px-6 rounded-full transition-all duration-300 hover:bg-primary/10" data-category="culture">文化体验</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片展示 -->
+    <section class="section-padding bg-light">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <!-- 精益工作坊照片 -->
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="workshop">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./学习1.jpg" alt="精益工作坊" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">精益工作坊</h3>
+                                <p class="text-white/90 text-sm">学员们正在认真听讲，积极参与讨论</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="workshop">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./学习2.jpg" alt="精益工作坊" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">精益工作坊</h3>
+                                <p class="text-white/90 text-sm">小组讨论，共同解决问题</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="workshop">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./实战演练，将理论应用于实践.jpg" alt="精益工作坊" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">精益工作坊</h3>
+                                <p class="text-white/90 text-sm">实战演练，将理论应用于实践</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="workshop">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./导师指导，解答学员疑问.jpg" alt="精益工作坊" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">精益工作坊</h3>
+                                <p class="text-white/90 text-sm">导师指导，解答学员疑问</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 日本研学照片 -->
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="japan">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./学员们在日本机场合影留念.jpg" alt="日本研学" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">日本研学</h3>
+                                <p class="text-white/90 text-sm">学员们在日本机场合影留念</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="japan">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./参观日本企业的生产线.jpg" alt="日本研学" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">日本研学</h3>
+                                <p class="text-white/90 text-sm">参观日本企业的生产线</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="japan">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./与日本专家合影.jpg" alt="日本研学" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">日本研学</h3>
+                                <p class="text-white/90 text-sm">与日本专家合影</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="japan">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./学员们在日本新干线上.jpg" alt="日本研学" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">日本研学</h3>
+                                <p class="text-white/90 text-sm">学员们在日本新干线上</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 企业参观照片 -->
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="company">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./参观丰田汽车工厂.jpg" alt="企业参观" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">企业参观</h3>
+                                <p class="text-white/90 text-sm">参观丰田汽车工厂</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="company">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./参观欧姆龙太阳之家.jpg" alt="企业参观" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">企业参观</h3>
+                                <p class="text-white/90 text-sm">参观欧姆龙太阳之家</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="company">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./参观京瓷公司.jpg" alt="企业参观" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">企业参观</h3>
+                                <p class="text-white/90 text-sm">参观京瓷公司</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="company">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./参观安川电机.jpg" alt="企业参观" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">企业参观</h3>
+                                <p class="text-white/90 text-sm">参观安川电机</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文化体验照片 -->
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="culture">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./参观日本伏见稻荷大社.jpg" alt="文化体验" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">文化体验</h3>
+                                <p class="text-white/90 text-sm">参观日本伏见稻荷大社</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="culture">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./体验别府温泉.jpg" alt="文化体验" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">文化体验</h3>
+                                <p class="text-white/90 text-sm">体验别府温泉</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="culture">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./品尝日本美食.jpg" alt="文化体验" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">文化体验</h3>
+                                <p class="text-white/90 text-sm">品尝日本美食</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item card-hover rounded-xl overflow-hidden shadow-md" data-category="culture">
+                    <div class="relative overflow-hidden group cursor-pointer">
+                        <img src="./京都购物.jpg" alt="文化体验" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">文化体验</h3>
+                                <p class="text-white/90 text-sm">京都购物</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片集预览 -->
+    <div class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center" id="photo-modal">
+        <button class="absolute top-6 right-6 text-white text-3xl z-10" id="close-modal">&times;</button>
+        <button class="absolute left-6 top-1/2 transform -translate-y-1/2 text-white text-4xl z-10" id="prev-photo">&lt;</button>
+        <button class="absolute right-6 top-1/2 transform -translate-y-1/2 text-white text-4xl z-10" id="next-photo">&gt;</button>
+        <div class="max-w-6xl max-h-[90vh] mx-4" id="modal-content">
+            <img src="https://via.placeholder.com/800x600?text=点击照片查看大图" alt="预览照片" class="w-full h-full object-contain" id="preview-img">
+            <div class="text-center text-white mt-4" id="preview-caption"></div>
+        </div>
+    </div>
+
+    <!-- 行动召唤 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center max-w-4xl">
+            <h2 class="text-3xl font-bold mb-6 text-primary">想了解更多我们的活动吗？</h2>
+            <p class="text-xl text-medium mb-10">关注我们的微信公众号，获取最新活动信息和精益生产知识。</p>
+            <div class="bg-primary/5 p-8 rounded-xl max-w-md mx-auto">
+                <div class="bg-white p-4 rounded-lg inline-block mb-4">
+                    <img src="./微信公众号.jpg" alt="微信公众号二维码" class="w-48 h-48 mx-auto">
+                </div>
+                <p class="text-primary font-medium">扫码关注公众号</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">关于我们</h3>
+                    <p class="text-gray-400 mb-6">科技牛精益生产由科技牛、广鉴学院、SKO株式会社联合打造，致力于为企业提供专业的精益生产解决方案。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">首页</a></li>
+                        <li><a href="workshop-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">精益生产实战工作坊</a></li>
+                        <li><a href="study_tour-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">日本精益匠心研学</a></li>
+                        <li><a href="gallery-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">照片展示</a></li>
+                        <li><a href="contact-improved.html" class="text-gray-400 hover:text-white transition-all duration-300">联系方式</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">联系我们</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mr-3 mt-1"></i>
+                            <span>陈老师：13788944330</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope mr-3 mt-1"></i>
+                            <span>邮箱：3130702618@qq.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o mr-3 mt-1"></i>
+                            <span>工作时间：周一至周五 9:00-18:00</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">订阅资讯</h3>
+                    <p class="text-gray-400 mb-4">订阅我们的资讯，获取最新的精益生产知识和课程信息。</p>
+                    <form class="space-y-3">
+                        <div>
+                            <input type="email" placeholder="您的邮箱地址" class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300">
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300">
+                            订阅
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 科技牛精益生产. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-3', 'shadow-md');
+            } else {
+                navbar.classList.add('py-3', 'shadow-md');
+                navbar.classList.remove('py-2', 'shadow-lg');
+            }
+        });
+
+        // 照片分类功能
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 移除所有按钮的活跃状态
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('bg-light', 'text-primary');
+                });
+
+                // 添加当前按钮的活跃状态
+                this.classList.remove('bg-light', 'text-primary');
+                this.classList.add('bg-primary', 'text-white');
+
+                // 获取分类
+                const category = this.getAttribute('data-category');
+
+                // 过滤照片
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 照片预览功能
+        const modal = document.getElementById('photo-modal');
+        const modalImg = document.getElementById('preview-img');
+        const modalCaption = document.getElementById('preview-caption');
+        const closeModal = document.getElementById('close-modal');
+        const prevPhoto = document.getElementById('prev-photo');
+        const nextPhoto = document.getElementById('next-photo');
+        let currentIndex = 0;
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        // 打开模态框
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', function() {
+                currentIndex = index;
+                const img = this.querySelector('img');
+                const caption = this.querySelector('p').textContent;
+                modalImg.src = img.src;
+                modalCaption.textContent = caption;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // 关闭模态框
+        closeModal.addEventListener('click', function() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        });
+
+        // 上一张照片
+        prevPhoto.addEventListener('click', function(e) {
+            e.stopPropagation();
+            currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+            const img = galleryItems[currentIndex].querySelector('img');
+            const caption = galleryItems[currentIndex].querySelector('p').textContent;
+            modalImg.src = img.src;
+            modalCaption.textContent = caption;
+        });
+
+        // 下一张照片
+        nextPhoto.addEventListener('click', function(e) {
+            e.stopPropagation();
+            currentIndex = (currentIndex + 1) % galleryItems.length;
+            const img = galleryItems[currentIndex].querySelector('img');
+            const caption = galleryItems[currentIndex].querySelector('p').textContent;
+            modalImg.src = img.src;
+            modalCaption.textContent = caption;
+        });
+
+        // 点击模态框外部关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精益生产实战工坊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#3b82f6',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease-in-out;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <img src="科技牛logo.png" alt="科技牛logo" class="h-10 w-auto">
+                <span class="text-xl font-bold text-primary">精益生产实战工坊</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#background" class="text-gray-600 hover:text-primary transition-colors">课程背景</a>
+                <a href="#features" class="text-gray-600 hover:text-primary transition-colors">工坊特点</a>
+                <a href="#courses" class="text-gray-600 hover:text-primary transition-colors">核心课程</a>
+                <a href="#teachers" class="text-gray-600 hover:text-primary transition-colors">师资力量</a>
+                <a href="#details" class="text-gray-600 hover:text-primary transition-colors">课程设置</a>
+                <a href="#fees" class="text-gray-600 hover:text-primary transition-colors">课程费用</a>
+            </div>
+            <button class="md:hidden text-gray-600" id="menu-toggle">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white absolute w-full" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#background" class="text-gray-600 hover:text-primary py-2 transition-colors">课程背景</a>
+                <a href="#features" class="text-gray-600 hover:text-primary py-2 transition-colors">工坊特点</a>
+                <a href="#courses" class="text-gray-600 hover:text-primary py-2 transition-colors">核心课程</a>
+                <a href="#teachers" class="text-gray-600 hover:text-primary py-2 transition-colors">师资力量</a>
+                <a href="#details" class="text-gray-600 hover:text-primary py-2 transition-colors">课程设置</a>
+                <a href="#fees" class="text-gray-600 hover:text-primary py-2 transition-colors">课程费用</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-24 pb-16 bg-gradient-to-br from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 text-center md:text-left mb-8 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-shadow">实战工作坊 - 精益生产</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">降本增效，破局生产困局的关键</p>
+                <a href="#details" class="inline-block bg-white text-primary font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1">
+                    了解详情
+                </a>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="精益生产实战工作坊.jpg" alt="精益生产实战工作坊" class="rounded-lg shadow-2xl w-full max-w-md hover-scale">
+            </div>
+        </div>
+    </header>
+
+    <!-- 课程背景 -->
+    <section id="background" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark relative">
+                <span class="inline-block pb-2 border-b-4 border-primary">课程背景</span>
+            </h2>
+            <div class="max-w-4xl mx-auto bg-light rounded-xl p-8 shadow-md hover-scale">
+                <p class="text-lg leading-relaxed mb-6">
+                    成本攀升侵蚀利润、质量波动致客户流失、效率停滞误商机…… 实体企业生产困局正吞噬生存空间。在数字化浪潮与全球产业变革冲击下，精益生产成企业降本增效、破局关键。
+                </p>
+                <p class="text-lg leading-relaxed">
+                    科技生产研学 + 互联网平台联合广鉴学院、SKO株式会社，汇聚前沿理念与本土经验，推出精益生产实战工作坊，借 "零浪费、高效率" 生产秘诀，融合前沿技术，直击管理痛点，助力产能与品质双飞跃，红海竞争突围。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工坊特点 -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark relative">
+                <span class="inline-block pb-2 border-b-4 border-primary">工坊特点</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 特点卡片1 -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover-scale transition-custom border-t-4 border-primary">
+                    <div class="text-primary text-4xl mb-4 text-center">
+                        <i class="fa fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center">限40人，满额开班</h3>
+                    <p class="text-gray-600 text-center">小班教学，保障互动与实操效果，满40人即启动课程。</p>
+                </div>
+                <!-- 特点卡片2 -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover-scale transition-custom border-t-4 border-secondary">
+                    <div class="text-secondary text-4xl mb-4 text-center">
+                        <i class="fa fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center">实战速成</h3>
+                    <p class="text-gray-600 text-center">聚焦实战，快速掌握精益生产核心方法与技能，缩短学习-应用周期。</p>
+                </div>
+                <!-- 特点卡片3 -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover-scale transition-custom border-t-4 border-accent">
+                    <div class="text-accent text-4xl mb-4 text-center">
+                        <i class="fa fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center">专家护航</h3>
+                    <p class="text-gray-600 text-center">资深精益专家授课、指导，凭借深厚理论与丰富实战经验，为学习与实践把关。</p>
+                </div>
+                <!-- 特点卡片4 -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover-scale transition-custom border-t-4 border-dark">
+                    <div class="text-dark text-4xl mb-4 text-center">
+                        <i class="fa fa-wrench"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center">工具落地</h3>
+                    <p class="text-gray-600 text-center">传授可直接应用的精益工具、方法，学完即可在企业生产管理中实践，推动改善落地。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心课程 -->
+    <section id="courses" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark relative">
+                <span class="inline-block pb-2 border-b-4 border-primary">核心课程</span>
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full max-w-5xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="py-4 px-6 text-left text-lg">课程名称</th>
+                            <th class="py-4 px-6 text-left text-lg">课程内容</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《精益思想奠基》</td>
+                            <td class="py-4 px-6">涵盖丰田生产方式核心、7大浪费，安全KYT训练和QCC解决问题方法学习</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《作业组合票和山积表》</td>
+                            <td class="py-4 px-6">标准化作业票与山积表的学习制作，结合现场观察进行作业顺序和分工的改善讨论</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《作业要领书》</td>
+                            <td class="py-4 px-6">围绕作业要领书制作，结合案例，通过模型车实训理解作业标准重要性</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《JIT / 看板运用 / VSM》</td>
+                            <td class="py-4 px-6">学习JIT与看板运用，借模型车实训模拟工厂运营，涉及VSM和改善课题选定</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《SMED + 可视化管理》</td>
+                            <td class="py-4 px-6">快速换模实战与现场管理可视化，含多技能工管理极速操作和人才技能配置提升</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《设备管理与工作教导》</td>
+                            <td class="py-4 px-6">聚焦设备管理（TPM等）和工作教导，解析改善实例，布置"未来工厂"精益方案设计任务</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《质量管理与班组管理》</td>
+                            <td class="py-4 px-6">围绕班组长工作分析和生产现场质量管理，探讨自工序完结及质量控制提升</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-4 px-6 font-medium">《智能制造、人财育成》</td>
+                            <td class="py-4 px-6">学习人财育成及数字化与精益生产的融合</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 师资力量 -->
+    <section id="teachers" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark relative">
+                <span class="inline-block pb-2 border-b-4 border-primary">师资力量</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- 老师1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale transition-custom">
+                    <div class="h-64 overflow-hidden">
+                        <img src="岗川雄健.jpg" alt="岗川雄健" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-center">岗川雄健</h3>
+                        <p class="text-gray-600 text-center mb-4">KO株式会社创始人、社长</p>
+                        <p class="text-gray-700">丰田从业20年；宁波经理学院特聘高级讲师，清华大学深圳国际研究生院特聘讲师等，多领域教学与实践经验丰富。</p>
+                    </div>
+                </div>
+                <!-- 老师2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale transition-custom">
+                    <div class="h-64 overflow-hidden">
+                        <img src="泉山芳洋.jpg" alt="泉山芳洋" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-center">泉山芳洋</h3>
+                        <p class="text-gray-600 text-center mb-4">丰田雷克萨斯原装工厂生产长</p>
+                        <p class="text-gray-700">46年丰田多部门任职经验，大项目主要负责人，SKO组织管理、品质和工艺管理专家，8年以上中国制造业精益推进经验。</p>
+                    </div>
+                </div>
+                <!-- 老师3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale transition-custom">
+                    <div class="h-64 overflow-hidden">
+                        <img src="陈剑.jpg" alt="陈剑" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-center">陈剑</h3>
+                        <p class="text-gray-600 text-center mb-4">SKO精益咨询顾问</p>
+                        <p class="text-gray-700">20余年精益管理实践经验，擅长现场改善、班组建设等多模块，涵盖多领域精益业务，推动企业管理提升。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程设置 -->
+    <section id="details" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark relative">
+                <span class="inline-block pb-2 border-b-4 border-primary">课程设置</span>
+            </h2>
+            <div class="max-w-4xl mx-auto bg-light rounded-xl p-8 shadow-md hover-scale">
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-3 text-primary">课程周期</h3>
+                    <p class="text-lg">4个月，每月2天（部分企业提供现场教学，贴近实际生产场景授课）。</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-3 text-primary">课程报名</h3>
+                    <ul class="space-y-2 text-lg">
+                        <li><i class="fa fa-check-circle text-green-500 mr-2"></i> <strong>招生对象：</strong>企业班组长、车间主任。</li>
+                        <li><i class="fa fa-check-circle text-green-500 mr-2"></i> <strong>招生名额：</strong>40人（额满开班）。</li>
+                        <li><i class="fa fa-check-circle text-green-500 mr-2"></i> <strong>报名咨询：</strong>陈老师，联系电话 13788944330。</li>
+                    </ul>
+                </div>
+                <div class="mb-8 text-center">
+                    <h3 class="text-xl font-bold mb-3 text-primary">扫码报名</h3>
+                    <div class="inline-block bg-white p-4 rounded-lg shadow-md border-2 border-gray-200">
+                        <img src="微信公众号.jpg" alt="扫码报名" class="w-48 h-48 object-contain mx-auto">
+                        <p class="mt-2 text-sm text-gray-500">扫码关注公众号报名</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程费用 -->
+    <section id="fees" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark relative">
+                <span class="inline-block pb-2 border-b-4 border-primary">课程费用</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <!-- 费用1 -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover-scale transition-custom text-center border-2 border-gray-200 hover:border-primary">
+                    <h3 class="text-xl font-bold mb-2">1人报名</h3>
+                    <div class="text-4xl font-bold text-primary mb-6">¥13,800</div>
+                    <a href="#details" class="inline-block bg-primary text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-secondary transition-colors transform hover:-translate-y-1">
+                        立即报名
+                    </a>
+                </div>
+                <!-- 费用2 -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover-scale transition-custom text-center border-2 border-primary relative transform hover:-translate-y-2 z-10">
+                    <div class="absolute top-0 right-0 bg-accent text-white px-4 py-1 text-sm font-bold rounded-bl-lg">
+                        热门选择
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">2人团购</h3>
+                    <div class="text-4xl font-bold text-primary mb-6">¥11,800<span class="text-lg font-normal text-gray-500">/人</span></div>
+                    <a href="#details" class="inline-block bg-primary text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-secondary transition-colors transform hover:-translate-y-1">
+                        立即报名
+                    </a>
+                </div>
+                <!-- 费用3 -->
+                <div class="bg-white rounded-xl p-8 shadow-md hover-scale transition-custom text-center border-2 border-gray-200 hover:border-primary">
+                    <h3 class="text-xl font-bold mb-2">3人及以上</h3>
+                    <div class="text-4xl font-bold text-primary mb-6">¥9,800<span class="text-lg font-normal text-gray-500">/人</span></div>
+                    <a href="#details" class="inline-block bg-primary text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-secondary transition-colors transform hover:-translate-y-1">
+                        立即报名
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行动召唤 -->
+    <section class="py-16 bg-gradient-to-br from-primary to-secondary text-white text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-6 text-shadow">立即加入精益生产实战工坊</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">与行业专家面对面交流，掌握精益生产核心技能，提升企业竞争力</p>
+            <a href="#details" class="inline-block bg-white text-primary font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-custom transform hover:-translate-y-1 mr-4 mb-4 md:mb-0">
+                了解详情
+            </a>
+            <a href="tel:13788944330" class="inline-block bg-transparent border-2 border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white hover:text-primary transition-custom transform hover:-translate-y-1">
+                电话咨询
+            </a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start space-x-2 mb-4">
+                        <img src="科技牛logo.png" alt="科技牛logo" class="h-10 w-auto">
+                        <span class="text-xl font-bold">科技生产研学</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md mx-auto md:mx-0">
+                        科技生产研学 + 互联网平台联合广鉴学院、SKO株式会社，提供优质精益生产培训服务
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8 mb-8 md:mb-0 w-full md:w-auto">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">关于我们</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">公司简介</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">团队介绍</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">合作伙伴</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">课程服务</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">精益生产</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">智能制造</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">企业咨询</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 md:col-span-1 text-center md:text-left">
+                        <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><i class="fa fa-phone mr-2"></i> 13788944330</li>
+                            <li><i class="fa fa-envelope mr-2"></i> <a href="mailto:pchen@keii6.cn" class="hover:text-white transition-colors">pchen@keii6.cn</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 科技生产研学. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-3', 'shadow-md');
+            } else {
+                navbar.classList.add('py-3', 'shadow-md');
+                navbar.classList.remove('py-2', 'shadow-lg');
+            }
+        });
+
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
